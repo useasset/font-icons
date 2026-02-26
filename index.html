@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图标展示</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .navbar .logo h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .navbar .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .icon-count {
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            display: inline-block;
+            box-shadow: var(--shadow);
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .icon-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .icon-item:hover::before {
+            left: 100%;
+        }
+        
+        .icon-item img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .icon-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .icon-name {
+            font-size: 13px;
+            color: var(--text-light);
+            text-align: center;
+            word-break: break-all;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-more {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .loading-more::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: spin 1s linear infinite;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                padding-top: 70px;
+            }
+            
+            .navbar {
+                padding: 10px 15px;
+            }
+            
+            .navbar .logo img {
+                height: 40px;
+                margin-right: 10px;
+            }
+            
+            .navbar .logo h2 {
+                font-size: 1rem;
+            }
+            
+            .navbar .nav-links {
+                gap: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 15px;
+            }
+            
+            .icon-item {
+                padding: 16px;
+            }
+            
+            .icon-item img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar .nav-links {
+                display: none;
+            }
+            
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 12px;
+            }
+            
+            .icon-item {
+                padding: 12px;
+            }
+            
+            .icon-item img {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .icon-name {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://cdn.jsdelivr.net/gh/useasset/introduce@main/logo.jpg" alt="Logo">
+            <h2>图标展示库</h2>
+        </div>
+        <div class="nav-links">
+            <a href="#">首页</a>
+            <a href="#">图标库</a>
+            <a href="#">关于</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <header>
+            <h1>图标展示库</h1>
+            <div class="icon-count" id="iconCount">准备中...</div>
+        </header>
+        
+        <div class="loading" id="loading">加载中</div>
+        <div class="icon-grid" id="iconGrid"></div>
+        <div class="loading-more" id="loadingMore" style="display: none;">加载更多</div>
+        
+        <footer>
+            <p>© 2026 图标展示库 | 所有图标均为SVG格式</p>
+        </footer>
+    </div>
+
+    <script>
+        let allIcons = [];
+        let currentIndex = 0;
+        const batchSize = 50;
+        let isLoading = false;
+        let isAllLoaded = false;
+        
+        async function loadIcons() {
+            const grid = document.getElementById('iconGrid');
+            const loading = document.getElementById('loading');
+            const iconCount = document.getElementById('iconCount');
+            
+            try {
+                // 加载icons.json文件
+                const response = await fetch('icons.json');
+                if (!response.ok) {
+                    throw new Error('Failed to load icons.json');
+                }
+                
+                allIcons = await response.json();
+                
+                loading.style.display = 'none';
+                iconCount.textContent = `共 ${allIcons.length} 个图标`;
+                
+                // 加载第一批图标
+                loadMoreBatch();
+                
+                // 添加滚动事件监听
+                window.addEventListener('scroll', handleScroll);
+                
+            } catch (error) {
+                loading.textContent = '加载失败';
+                loading.style.fontWeight = 'bold';
+                loading.style.color = '#e74c3c';
+                console.error(error);
+            }
+        }
+        
+        function loadMoreBatch() {
+            if (isLoading || isAllLoaded) return;
+            
+            isLoading = true;
+            const grid = document.getElementById('iconGrid');
+            const loadingMore = document.getElementById('loadingMore');
+            
+            loadingMore.style.display = 'block';
+            
+            // 模拟加载延迟
+            setTimeout(() => {
+                const endIndex = Math.min(currentIndex + batchSize, allIcons.length);
+                const batch = allIcons.slice(currentIndex, endIndex);
+                
+                batch.forEach(icon => {
+                    const item = document.createElement('div');
+                    item.className = 'icon-item';
+                    
+                    item.innerHTML = `
+                        <img src="${icon.path}" alt="${icon.name}" />
+                        <span class="icon-name">${icon.name.split('_')[0] || icon.name}</span>
+                    `;
+                    
+                    grid.appendChild(item);
+                });
+                
+                currentIndex = endIndex;
+                
+                if (currentIndex >= allIcons.length) {
+                    isAllLoaded = true;
+                    loadingMore.style.display = 'none';
+                } else {
+                    loadingMore.style.display = 'none';
+                }
+                
+                isLoading = false;
+            }, 500);
+        }
+        
+        function handleScroll() {
+            const loadingMore = document.getElementById('loadingMore');
+            if (isLoading || isAllLoaded) return;
+            
+            const rect = loadingMore.getBoundingClientRect();
+            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+            
+            // 当加载更多元素进入视口时触发加载
+            if (rect.top <= windowHeight * 1.5) {
+                loadMoreBatch();
+            }
+        }
+        
+        // 初始化加载
+        loadIcons();
+        
+    </script>
+</body>
+</html>
